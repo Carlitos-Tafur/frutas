@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "nombre": "Mango",
+    "etiqueta_modelo": "mango",
+    "descripcion": "Fruta de pulpa carnosa que puede consumirse fresca.",
+    "sabor": "Dulce al madurar.",
+    "apariencia": "Cáscara verde, amarilla o rojiza según variedad y madurez.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Costa"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Plátano",
+    "etiqueta_modelo": "platano",
+    "descripcion": "Fruta alargada con distintas variedades de consumo.",
+    "sabor": "Dulce en variedades de postre maduras.",
+    "apariencia": "Forma alargada y cáscara generalmente verde o amarilla.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Chirimoya",
+    "etiqueta_modelo": "chirimoya",
+    "descripcion": "Fruta de pulpa blanca con semillas oscuras.",
+    "sabor": "Dulce y de textura cremosa.",
+    "apariencia": "Cáscara verde con relieves.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Sierra"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Lúcuma",
+    "etiqueta_modelo": "lucuma",
+    "descripcion": "Fruta usada en postres y helados.",
+    "sabor": "Dulce, con pulpa de textura harinosa.",
+    "apariencia": "Pulpa amarilla o anaranjada y cáscara verde a parda.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Sierra"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Aguaje",
+    "etiqueta_modelo": "aguaje",
+    "descripcion": "Fruto de una palmera amazónica.",
+    "sabor": "Característico, variable según madurez y preparación.",
+    "apariencia": "Cáscara de escamas marrón rojizas y pulpa amarilla o anaranjada.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Selva"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Cocona",
+    "etiqueta_modelo": "cocona",
+    "descripcion": "Fruta amazónica utilizada en bebidas y preparaciones culinarias.",
+    "sabor": "Ácido.",
+    "apariencia": "Fruto redondeado u ovalado, amarillo a rojizo.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Selva"
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "Camu camu",
+    "etiqueta_modelo": "camu_camu",
+    "descripcion": "Fruto amazónico utilizado en bebidas y pulpas.",
+    "sabor": "Muy ácido.",
+    "apariencia": "Fruto pequeño y redondo de color rojizo a violáceo.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Selva"
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Piña",
+    "etiqueta_modelo": "pina",
+    "descripcion": "Fruta de pulpa jugosa que se consume fresca o en preparaciones.",
+    "sabor": "Dulce y ácido.",
+    "apariencia": "Cáscara con relieves y corona de hojas.",
+    "imagen_uri": null,
+    "actualizado_en": "2026-11-11T22:14:46.848Z",
+    "regiones": [
+      "Selva"
+    ]
+  }
+]
