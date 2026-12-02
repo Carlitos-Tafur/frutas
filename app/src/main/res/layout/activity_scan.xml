@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/paper">
+
+    <Button android:id="@+id/scan_back"
+        android:layout_width="wrap_content" android:layout_height="48dp"
+        android:text="@string/back_to_catalog" android:textAllCaps="false" />
+    <TextView style="@style/Section" android:text="@string/camera_heading" />
+    <TextView style="@style/Body" android:text="@string/camera_instructions" />
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/camera_preview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/camera_preview_description" />
+
+    <TextView android:id="@+id/camera_status" style="@style/Body"
+        android:accessibilityLiveRegion="polite" android:text="@string/camera_loading" />
+    <Button android:id="@+id/camera_permission" style="@style/Primary"
+        android:text="@string/camera_allow" android:visibility="gone" />
+    <Button android:id="@+id/camera_identify" style="@style/Primary"
+        android:text="@string/camera_identify" android:enabled="false" />
+    <Button android:id="@+id/camera_manual" style="@style/Primary"
+        android:text="@string/camera_manual" />
+</LinearLayout>

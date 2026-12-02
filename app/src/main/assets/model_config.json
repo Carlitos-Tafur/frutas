@@ -1,0 +1,6 @@
+{
+  "mean": 127.5,
+  "std": 127.5,
+  "confidence_threshold": 0.85,
+  "minimum_margin": 0.15
+}

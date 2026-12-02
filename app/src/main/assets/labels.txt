@@ -1,0 +1,12 @@
+0 ciruela
+1 platano
+2 piña
+3 naranja
+4 zarzamora
+5 lucuma
+6 maraculla
+7 papaya 
+8 coco
+9 aguaymanto
+10 guanábana
+11 mamey

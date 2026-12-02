@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FruitExplorer</string>
+    <string name="camera_heading">Escanear fruta</string>
+    <string name="camera_instructions">Centra una sola fruta y busca buena luz. Modelo actual: ciruela, plátano, piña, naranja, zarzamora, lúcuma, maracuyá, papaya, coco, aguaymanto, guanábana y mamey.</string>
+    <string name="camera_preview_description">Vista previa de la cámara</string>
+    <string name="camera_loading">Preparando cámara…</string>
+    <string name="camera_allow">Permitir cámara</string>
+    <string name="camera_identify">Identificar fruta</string>
+    <string name="camera_manual">Buscar por nombre</string>
+    <string name="camera_analyzing">Analizando la fruta…</string>
+    <string name="camera_permission_required">Para escanear, permite el acceso a la cámara. También puedes buscar por nombre.</string>
+    <string name="camera_model_missing">La cámara está preparada. Falta instalar o revisar el modelo de reconocimiento.</string>
+    <string name="camera_unavailable">No se pudo abrir la cámara. Puedes buscar la fruta por nombre.</string>
+    <string name="camera_ready">Centra la fruta y toca Identificar. La foto se analiza en este dispositivo.</string>
+    <string name="camera_uncertain">No pude identificarla con suficiente confianza. Acerca la fruta, mejora la luz y vuelve a intentar.</string>
+    <string name="camera_analysis_error">No se pudo analizar la imagen. Vuelve a intentar.</string>
+    <string name="camera_fruit_missing">El modelo reconoce esta etiqueta, pero falta su ficha en el catálogo: %1$s.</string>
     <string name="catalog_online">Actualizado</string>
     <string name="catalog_offline">Sin conexión</string>
     <string name="catalog_connecting">Conectando…</string>

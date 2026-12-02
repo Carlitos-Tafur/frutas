@@ -2,6 +2,9 @@ package com.fruitexplorer;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.widget.Toast;
+import com.fruitexplorer.camera.ScanActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.inputmethod.InputMethodManager;
@@ -25,6 +28,7 @@ import java.util.concurrent.Executors;
 /** Coordina el ciclo de vida, la carga del catálogo y la navegación. */
 public class MainActivity extends Activity implements ScreenRenderer.Actions {
     private static final String LOG_TAG = "FruitExplorer";
+    private static final int SCAN_REQUEST = 100;
 
     private final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
     private final NavigationState navigation = new NavigationState();
@@ -127,10 +131,42 @@ public class MainActivity extends Activity implements ScreenRenderer.Actions {
     @Override
     public void navigateTo(Screen destination) {
         hideKeyboard();
+        if (destination == Screen.SCAN) {
+            startActivityForResult(new Intent(this, ScanActivity.class), SCAN_REQUEST);
+            return;
+        }
         navigation.screen = destination;
         navigation.scrollPosition = 0;
         displayCurrentScreen();
         restoreScrollPosition();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != SCAN_REQUEST || resultCode != RESULT_OK || data == null) return;
+        if (data.getBooleanExtra(ScanActivity.RESULT_MANUAL, false)) {
+            navigateTo(Screen.SEARCH);
+            return;
+        }
+        String label = data.getStringExtra(ScanActivity.RESULT_LABEL);
+        if (label == null) return;
+        for (Fruit fruit : fruits) {
+            if (normalizeLabel(fruit.modelLabel).equals(normalizeLabel(label))
+                    || normalizeLabel(fruit.name).equals(normalizeLabel(label))) {
+                openFruit(fruit);
+                return;
+            }
+        }
+        Toast.makeText(this, getString(R.string.camera_fruit_missing, label), Toast.LENGTH_LONG).show();
+        navigateTo(Screen.SEARCH);
+    }
+
+    private String normalizeLabel(String label) {
+        String normalized = java.text.Normalizer.normalize(label, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").trim().toLowerCase(java.util.Locale.ROOT)
+                .replace(' ', '_').replace('-', '_');
+        return normalized.equals("maraculla") ? "maracuya" : normalized;
     }
 
     @Override
