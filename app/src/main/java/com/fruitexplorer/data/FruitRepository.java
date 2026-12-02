@@ -14,6 +14,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /** Acceso a SQLite. Ejecutar sus operaciones fuera del hilo de la interfaz. */
 public final class FruitRepository {
@@ -40,16 +43,59 @@ public final class FruitRepository {
         try (SQLiteDatabase database = SQLiteDatabase.openDatabase(
                 databaseFile.getPath(), null, SQLiteDatabase.OPEN_READWRITE)) {
             createRemoteCache(database);
-            String query = android.database.DatabaseUtils.queryNumEntries(database, "catalogo_api") > 0
-                    ? "SELECT * FROM catalogo_api ORDER BY id" : CATALOG_QUERY;
-            try (Cursor cursor = database.rawQuery(query, null)) {
-            while (cursor.moveToNext()) {
-                fruits.add(readFruit(cursor));
+            addBundledFruits(database);
+            LinkedHashMap<String, Fruit> catalog = new LinkedHashMap<>();
+            for (String query : new String[]{CATALOG_QUERY, "SELECT * FROM catalogo_api ORDER BY id"}) {
+                try (Cursor cursor = database.rawQuery(query, null)) {
+                    while (cursor.moveToNext()) {
+                        Fruit fruit = readFruit(cursor);
+                        catalog.put(fruit.modelLabel, fruit);
+                    }
+                }
             }
-            }
+            fruits.addAll(catalog.values());
         }
 
         return fruits;
+    }
+
+    private void addBundledFruits(SQLiteDatabase database) throws IOException {
+        try (InputStream stream = context.getAssets().open("catalog.json")) {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = stream.read(buffer)) != -1) bytes.write(buffer, 0, count);
+            JSONArray catalog = new JSONArray(bytes.toString("UTF-8"));
+            database.beginTransaction();
+            try {
+                for (int index = 0; index < catalog.length(); index++) {
+                    JSONObject fruit = catalog.getJSONObject(index);
+                    ContentValues values = new ContentValues();
+                    values.put("id", fruit.getLong("id"));
+                    for (String field : new String[]{"nombre", "etiqueta_modelo", "descripcion", "sabor", "apariencia"}) {
+                        values.put(field, fruit.getString(field));
+                    }
+                    database.insertWithOnConflict("frutas", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+                    JSONArray regions = fruit.getJSONArray("regiones");
+                    for (int regionIndex = 0; regionIndex < regions.length(); regionIndex++) {
+                        try (Cursor region = database.rawQuery("SELECT id FROM regiones WHERE nombre = ?",
+                                new String[]{regions.getString(regionIndex)})) {
+                            if (region.moveToFirst()) {
+                                ContentValues relation = new ContentValues();
+                                relation.put("fruta_id", fruit.getLong("id"));
+                                relation.put("region_id", region.getLong(0));
+                                database.insertWithOnConflict("fruta_region", null, relation, SQLiteDatabase.CONFLICT_IGNORE);
+                            }
+                        }
+                    }
+                }
+                database.setTransactionSuccessful();
+            } finally {
+                database.endTransaction();
+            }
+        } catch (org.json.JSONException exception) {
+            throw new IOException("Catálogo incluido inválido", exception);
+        }
     }
 
     /** Actualiza solo la caché remota; no borra frutas originales ni historial. */

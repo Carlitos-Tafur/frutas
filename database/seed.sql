@@ -1,20 +1,48 @@
--- Datos de demostración: revisar las fichas antes de publicar el catálogo.
+-- Catálogo inicial. Regiones orientativas, no distribución exhaustiva.
 BEGIN;
-INSERT OR IGNORE INTO regiones (id, nombre, descripcion) VALUES
- (1, 'Costa', 'Franja costera del Perú.'),
- (2, 'Sierra', 'Región andina del Perú.'),
- (3, 'Selva', 'Región amazónica del Perú.');
-
-INSERT OR IGNORE INTO frutas (id, nombre, etiqueta_modelo, descripcion, sabor, apariencia) VALUES
- (1, 'Mango', 'mango', 'Fruta de pulpa carnosa que puede consumirse fresca.', 'Dulce al madurar.', 'Cáscara verde, amarilla o rojiza según variedad y madurez.'),
- (2, 'Plátano', 'platano', 'Fruta alargada con distintas variedades de consumo.', 'Dulce en variedades de postre maduras.', 'Forma alargada y cáscara generalmente verde o amarilla.'),
- (3, 'Chirimoya', 'chirimoya', 'Fruta de pulpa blanca con semillas oscuras.', 'Dulce y de textura cremosa.', 'Cáscara verde con relieves.'),
- (4, 'Lúcuma', 'lucuma', 'Fruta usada en postres y helados.', 'Dulce, con pulpa de textura harinosa.', 'Pulpa amarilla o anaranjada y cáscara verde a parda.'),
- (5, 'Aguaje', 'aguaje', 'Fruto de una palmera amazónica.', 'Característico, variable según madurez y preparación.', 'Cáscara de escamas marrón rojizas y pulpa amarilla o anaranjada.'),
- (6, 'Cocona', 'cocona', 'Fruta amazónica utilizada en bebidas y preparaciones culinarias.', 'Ácido.', 'Fruto redondeado u ovalado, amarillo a rojizo.'),
- (7, 'Camu camu', 'camu_camu', 'Fruto amazónico utilizado en bebidas y pulpas.', 'Muy ácido.', 'Fruto pequeño y redondo de color rojizo a violáceo.'),
- (8, 'Piña', 'pina', 'Fruta de pulpa jugosa que se consume fresca o en preparaciones.', 'Dulce y ácido.', 'Cáscara con relieves y corona de hojas.');
-
-INSERT OR IGNORE INTO fruta_region (fruta_id, region_id) VALUES
- (1, 1), (2, 1), (2, 3), (3, 2), (4, 2), (5, 3), (6, 3), (7, 3), (8, 3);
+INSERT OR IGNORE INTO regiones(id,nombre,descripcion) VALUES (1,'Costa','Franja costera del Perú.'),(2,'Sierra','Región andina del Perú.'),(3,'Selva','Región amazónica del Perú.');
+INSERT OR IGNORE INTO frutas(id,nombre,etiqueta_modelo,descripcion,sabor,apariencia) VALUES
+(1,'Mango','mango','Fruta de pulpa carnosa que puede consumirse fresca.','Dulce al madurar.','Cáscara verde, amarilla o rojiza según variedad y madurez.'),
+(2,'Plátano','platano','Fruta alargada con distintas variedades de consumo.','Dulce en variedades de postre maduras.','Forma alargada y cáscara generalmente verde o amarilla.'),
+(3,'Chirimoya','chirimoya','Fruta de pulpa blanca con semillas oscuras.','Dulce y de textura cremosa.','Cáscara verde con relieves.'),
+(4,'Lúcuma','lucuma','Fruta usada en postres y helados.','Dulce, con pulpa de textura harinosa.','Pulpa amarilla o anaranjada y cáscara verde a parda.'),
+(5,'Aguaje','aguaje','Fruto de una palmera amazónica.','Característico, variable según madurez y preparación.','Cáscara de escamas marrón rojizas y pulpa amarilla o anaranjada.'),
+(6,'Cocona','cocona','Fruta amazónica utilizada en bebidas y preparaciones culinarias.','Ácido.','Fruto redondeado u ovalado, amarillo a rojizo.'),
+(7,'Camu camu','camu_camu','Fruto amazónico utilizado en bebidas y pulpas.','Muy ácido.','Fruto pequeño y redondo de color rojizo a violáceo.'),
+(8,'Piña','pina','Fruta de pulpa jugosa que se consume fresca o en preparaciones.','Dulce y ácido.','Cáscara con relieves y corona de hojas.'),
+(9,'Ciruela','ciruela','Fruta de pulpa jugosa que puede consumirse fresca.','Dulce o ácido según variedad y madurez.','Fruto redondeado con piel lisa y una semilla central.'),
+(10,'Naranja','naranja','Fruta cítrica que se consume fresca o en jugo.','Dulce y ácido.','Cáscara anaranjada o verdosa y pulpa dividida en gajos.'),
+(11,'Zarzamora','zarzamora','Fruto formado por pequeñas unidades agrupadas.','Dulce y ácido al madurar.','Color oscuro al madurar y superficie formada por pequeños granos.'),
+(12,'Maracuyá','maracuya','Fruta de pulpa jugosa con numerosas semillas.','Ácido y aromático.','Cáscara amarilla o morada según la variedad; pulpa con semillas oscuras.'),
+(13,'Papaya','papaya','Fruta de pulpa blanda que se consume madura.','Dulce al madurar.','Fruto ovalado o alargado con pulpa anaranjada y semillas oscuras.'),
+(14,'Coco','coco','Fruto con una cubierta dura que contiene pulpa blanca.','Suave y ligeramente dulce.','Cubierta fibrosa y cáscara dura; interior blanco.'),
+(15,'Aguaymanto','aguaymanto','Fruta pequeña cubierta por un cáliz seco semejante a una envoltura.','Dulce y ácido.','Fruto redondo amarillo o anaranjado dentro de una cubierta delgada.'),
+(16,'Guanábana','guanabana','Fruta de pulpa blanca con semillas oscuras.','Dulce y ácido.','Cáscara verde con protuberancias y pulpa blanca fibrosa.'),
+(17,'Mamey','mamey','Fruta conocida por distintos nombres y variedades locales. Confirma la variedad antes de usar su ficha como referencia botánica.','Dulce al madurar; varía según la especie.','La apariencia varía según la especie llamada mamey.');
+INSERT OR IGNORE INTO fruta_region(fruta_id,region_id) VALUES
+(1,1),
+(2,1),
+(2,3),
+(3,2),
+(4,2),
+(5,3),
+(6,3),
+(7,3),
+(8,3),
+(9,1),
+(9,2),
+(10,1),
+(10,3),
+(11,2),
+(12,1),
+(12,3),
+(13,1),
+(13,3),
+(14,1),
+(14,3),
+(15,2),
+(16,1),
+(16,3),
+(17,1),
+(17,3);
 COMMIT;

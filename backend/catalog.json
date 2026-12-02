@@ -103,5 +103,111 @@
     "regiones": [
       "Selva"
     ]
+  },
+  {
+    "id": 9,
+    "nombre": "Ciruela",
+    "etiqueta_modelo": "ciruela",
+    "descripcion": "Fruta de pulpa jugosa que puede consumirse fresca.",
+    "sabor": "Dulce o ácido según variedad y madurez.",
+    "apariencia": "Fruto redondeado con piel lisa y una semilla central.",
+    "regiones": [
+      "Costa",
+      "Sierra"
+    ]
+  },
+  {
+    "id": 10,
+    "nombre": "Naranja",
+    "etiqueta_modelo": "naranja",
+    "descripcion": "Fruta cítrica que se consume fresca o en jugo.",
+    "sabor": "Dulce y ácido.",
+    "apariencia": "Cáscara anaranjada o verdosa y pulpa dividida en gajos.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 11,
+    "nombre": "Zarzamora",
+    "etiqueta_modelo": "zarzamora",
+    "descripcion": "Fruto formado por pequeñas unidades agrupadas.",
+    "sabor": "Dulce y ácido al madurar.",
+    "apariencia": "Color oscuro al madurar y superficie formada por pequeños granos.",
+    "regiones": [
+      "Sierra"
+    ]
+  },
+  {
+    "id": 12,
+    "nombre": "Maracuyá",
+    "etiqueta_modelo": "maracuya",
+    "descripcion": "Fruta de pulpa jugosa con numerosas semillas.",
+    "sabor": "Ácido y aromático.",
+    "apariencia": "Cáscara amarilla o morada según la variedad; pulpa con semillas oscuras.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 13,
+    "nombre": "Papaya",
+    "etiqueta_modelo": "papaya",
+    "descripcion": "Fruta de pulpa blanda que se consume madura.",
+    "sabor": "Dulce al madurar.",
+    "apariencia": "Fruto ovalado o alargado con pulpa anaranjada y semillas oscuras.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 14,
+    "nombre": "Coco",
+    "etiqueta_modelo": "coco",
+    "descripcion": "Fruto con una cubierta dura que contiene pulpa blanca.",
+    "sabor": "Suave y ligeramente dulce.",
+    "apariencia": "Cubierta fibrosa y cáscara dura; interior blanco.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 15,
+    "nombre": "Aguaymanto",
+    "etiqueta_modelo": "aguaymanto",
+    "descripcion": "Fruta pequeña cubierta por un cáliz seco semejante a una envoltura.",
+    "sabor": "Dulce y ácido.",
+    "apariencia": "Fruto redondo amarillo o anaranjado dentro de una cubierta delgada.",
+    "regiones": [
+      "Sierra"
+    ]
+  },
+  {
+    "id": 16,
+    "nombre": "Guanábana",
+    "etiqueta_modelo": "guanabana",
+    "descripcion": "Fruta de pulpa blanca con semillas oscuras.",
+    "sabor": "Dulce y ácido.",
+    "apariencia": "Cáscara verde con protuberancias y pulpa blanca fibrosa.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
+  },
+  {
+    "id": 17,
+    "nombre": "Mamey",
+    "etiqueta_modelo": "mamey",
+    "descripcion": "Fruta conocida por distintos nombres y variedades locales. Confirma la variedad antes de usar su ficha como referencia botánica.",
+    "sabor": "Dulce al madurar; varía según la especie.",
+    "apariencia": "La apariencia varía según la especie llamada mamey.",
+    "regiones": [
+      "Costa",
+      "Selva"
+    ]
   }
 ]
