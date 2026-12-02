@@ -1,6 +1,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { app } from '../src/app.js';
 import pool from '../src/config/database.js';
 
@@ -27,7 +28,8 @@ test('catálogo tiene etiquetas compatibles con Android y regiones múltiples', 
   const response = await fetch(baseUrl + '/api/fruits');
   assert.equal(response.status, 200);
   const fruits = await response.json();
-  assert.equal(fruits.length, 8);
+  const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
+  assert.equal(fruits.length, catalog.length);
   assert.equal(fruits.find(fruit => fruit.etiqueta_modelo === 'mango').nombre, 'Mango');
   assert.match(fruits.find(fruit => fruit.etiqueta_modelo === 'platano').regiones, /Costa/);
   assert.match(fruits.find(fruit => fruit.etiqueta_modelo === 'platano').regiones, /Selva/);
