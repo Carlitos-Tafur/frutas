@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    tools:context=".MainActivity"
+    tools:layout_width="180dp">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:background="@drawable/bg_soft"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/fruit_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/mango" />
+
+        <TextView
+            android:id="@+id/fruit_photo_placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/fruit_photo_pending"
+            android:textSize="12sp"
+            android:textColor="@color/muted"
+            android:visibility="gone"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+    <TextView
+        android:id="@+id/fruit_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        tools:text="Mango ↗" />
+    <TextView
+        android:id="@+id/fruit_region"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textSize="11sp"
+        android:textColor="@color/muted"
+        tools:text="Costa" />
+</LinearLayout>

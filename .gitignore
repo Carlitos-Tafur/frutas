@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+local.properties
+*.iml
+build/
+app/build/
+tmp/
+dist/
+backend/node_modules/
+backend/.env
+backend/.local/
+*.log

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView
+        style="@style/Eyebrow"
+        android:text="@string/scan_eyebrow" />
+    <TextView
+        style="@style/Title"
+        android:text="@string/scan_title" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/bg_button"
+        android:gravity="center"
+        android:text="@string/scan_symbol"
+        android:textSize="100sp"
+        android:textColor="#DCF2AA"
+        android:importantForAccessibility="no" />
+    <TextView
+        style="@style/Section"
+        android:text="@string/scan_pending_heading" />
+    <TextView
+        style="@style/Body"
+        android:text="@string/scan_pending_description" />
+    <Button
+        android:id="@+id/explore"
+        style="@style/Primary"
+        android:text="@string/explore_catalog" />
+</LinearLayout>

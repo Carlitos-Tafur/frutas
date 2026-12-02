@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+    <Button
+        android:id="@+id/back"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:text="@string/back_to_catalog"
+        android:textAllCaps="false"
+        android:textColor="@color/green"
+        android:background="?android:attr/selectableItemBackground" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_soft"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/detail_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/mango" />
+
+        <TextView
+            android:id="@+id/detail_photo_placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/fruit_photo_pending"
+            android:textSize="16sp"
+            android:textColor="@color/muted"
+            android:visibility="gone"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+    <TextView
+        android:id="@+id/detail_regions"
+        style="@style/Eyebrow"
+        android:layout_marginTop="20dp"
+        tools:text="Costa · PERÚ" />
+    <TextView
+        android:id="@+id/detail_name"
+        style="@style/Title"
+        tools:text="Mango" />
+    <TextView
+        android:id="@+id/detail_description"
+        style="@style/Body"
+        tools:text="Fruta de pulpa carnosa que puede consumirse fresca." />
+    <Button
+        android:id="@+id/listen"
+        style="@style/Primary"
+        android:text="@string/listen_description" />
+    <TextView
+        style="@style/Section"
+        android:text="@string/taste_heading" />
+    <TextView
+        android:id="@+id/detail_taste"
+        style="@style/Body"
+        tools:text="Dulce al madurar." />
+    <TextView
+        style="@style/Section"
+        android:text="@string/appearance_heading" />
+    <TextView
+        android:id="@+id/detail_appearance"
+        style="@style/Body"
+        tools:text="Cáscara verde, amarilla o rojiza según variedad y madurez." />
+    <TextView
+        style="@style/Body"
+        android:text="@string/detail_disclaimer" />
+</LinearLayout>
